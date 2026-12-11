@@ -162,27 +162,28 @@ negativo. O código da aplicação e do servidor não faz parte deste repositór
 
 ## Relatórios e evidências
 
-O Playwright apresenta os resultados no terminal e gera o relatório HTML
-em `playwright-report/`. Para abri-lo após uma execução:
+O Playwright apresenta os resultados no terminal (`list`), gera o relatório HTML interativo em `playwright-report/` e salva o relatório estruturado em `test-results/results.json`. Para abrir o relatório HTML após uma execução:
 
-```
+```text
 Powershell:
 npm.cmd run report
 ```
-
 ```
 Playwright CLI:
 npx playwright show-report
 ```
+A configuração do playwright.config.ts está definida com screenshot: 'on', video: 'on' e trace: 'on', registrando capturas de tela, vídeos (.webm) e traces (.zip) para todos os cenários executados (aprovados ou com falha), além das evidências anexadas pelos testes e os artefatos salvos em test-results/.
 
-Os testes anexam capturas do resumo PIX e dos detalhes dos pedidos criados.
-A configuração também preserva screenshots, vídeos e traces nas falhas.
-Os artefatos de execução ficam em `test-results/`.
+Executamos os testes com Chromium, viewport de 1280 × 720 e um worker (workers: 1). Quando CI está definido, a configuração utiliza navegador sem interface, até duas novas tentativas por teste com falha e bloqueia test.only. Os scripts com --headed forçam o navegador visível.
 
-Executamos os testes com Chromium, viewport de 1280 × 720 e um worker.
-Quando `CI` está definido, a configuração utiliza navegador sem interface,
-até duas novas tentativas por teste com falha e bloqueia `test.only`.
-Os scripts com `--headed` forçam o navegador visível.
+### Evidências visuais em GIF
+
+* **Fluxo principal aprovado (compra válida via PIX):**
+  ![Execução do fluxo principal aprovado de compra via PIX](./evidencias-extras/fluxo-principal-aprovado.gif)
+
+* **Cenário relevante de validação (cartão vencido):**
+  ![Execução do cenário relevante com cartão vencido](./evidencias-extras/cenario-relevante-validacao.gif)
+
 
 ## Repositório e Apresentação
 
