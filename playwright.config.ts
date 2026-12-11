@@ -19,19 +19,23 @@ export default defineConfig({
   workers: 1,
 
   // list mostra resultados no terminal; html guarda evidências sem abrir o relatório automaticamente.
-  reporter: [['list'], ['html', { open: 'never' }]],
-
+ reporter: [
+  ['list'],
+  ['html', { outputFolder: 'playwright-report', open: 'never' }],
+  ['json', { outputFile: 'test-results/results.json' }],
+],
   // Opções compartilhadas de execução; dentro do projeto, use também aplica o perfil específico do navegador.
   use: {
     // Localmente o navegador aparece; no CI roda sem interface. O comando da banca força --headed.
+    baseURL: 'https://alisonmelo.github.io/tioalison-pe-t4-fap26/projetos-base/01-sistema-login',
     headless: !!process.env.CI,
     
     // Preserva captura de tela nas falhas, inclusive nas falhas esperadas documentadas.
-    screenshot: 'only-on-failure',
+    screenshot: 'on',
     // Mantém o vídeo dos cenários com falha para ajudar a explicar ou investigar o comportamento.
-    video: 'retain-on-failure',
+    video: 'on',
     // O trace registra ações e rede para inspeção posterior, sem acrescentar pausas fixas ao teste.
-    trace: 'retain-on-failure',
+    trace: 'on',
   },
 
   // A banca usa apenas Chromium; Desktop Chrome fornece o perfil e viewport fixa o tamanho da janela.
